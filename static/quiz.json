@@ -1,0 +1,10 @@
+[
+{"t":"SBI: Your account will be blocked today. Update KYC now: http://sbi-kyc-update.top/login","scam":true,"why":"Urgent KYC threat plus a look-alike link on a .top domain."},
+{"t":"Your login OTP is 482913. Do not share it with anyone. – Amazon","scam":false,"why":"It delivers a code you asked for and warns you to keep it private. No link, and it asks for nothing."},
+{"t":"Congratulations! You won ₹25,00,000 in the Lucky Draw. Pay ₹4,999 processing fee to claim.","scam":true,"why":"Prizes you never entered for never need an upfront fee."},
+{"t":"Your parcel is held at the depot. Pay ₹29 customs fee: bit.ly/3xYzPk","scam":true,"why":"A small fee plus a shortened link that hides where it goes."},
+{"t":"Electricity bill of ₹1,240 is due on 20 Dec. Pay in the official app or at the counter.","scam":false,"why":"No link, no threat, and it points to official channels."},
+{"t":"Aapka bijli connection aaj raat 9:30 baje kat jayega. Turant is number par call karein.","scam":true,"why":"A classic Hinglish disconnection threat that pushes you to call a stranger."},
+{"t":"Work from home! Earn ₹5,000 per day by liking videos. Message us on Telegram to start.","scam":true,"why":"Easy daily income for simple tasks is the signature of a job scam."},
+{"t":"Your Zomato order is out for delivery. Track it in the app.","scam":false,"why":"Expected, specific, and it sends you to the app instead of a link."}
+]

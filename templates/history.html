@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+{% block body %}
+<h2>Scan history</h2>
+<div class="card"><div id="stats"></div>
+<div class="row"><input id="q" placeholder="Search history" aria-label="Search history" class="grow"><select id="lv" aria-label="Filter by risk"><option value="">All risk levels</option><option>High</option><option>Medium</option><option>Low</option></select><a class="btn" id="exp" href="/api/history.csv">Export CSV</a></div>
+<div class="scroll"><table><thead><tr><th>Time</th><th>Score</th><th>Risk</th><th>Message</th><th></th></tr></thead><tbody id="hb"></tbody></table></div>
+<p id="he" class="note" hidden></p>
+<div class="row"><button id="pv" type="button">Previous</button><span id="pg" class="note"></span><button id="nx" type="button">Next</button></div></div>
+{% endblock %}
+{% block js %}<script src="{{ url_for('static', filename='history.js') }}"></script>{% endblock %}

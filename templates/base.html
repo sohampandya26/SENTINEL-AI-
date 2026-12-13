@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf" content="{{ csrf }}">
+<title>{% block title %}Sentinel AI{% endblock %} · Sentinel AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+<header class="top"><div class="w bar">
+<a class="logo" href="/"><img src="{{ url_for('static', filename='logo-mark.png') }}" width="40" height="40" alt="">Sentinel AI</a>
+<nav aria-label="Main">
+<a href="/" {% if request.path == '/' %}aria-current="page"{% endif %}>Check a scam</a><a href="/quiz">Quiz</a><a href="/trends">Scam trends</a><a href="/about">About</a><a href="/help">Help center</a>
+</nav>
+<div class="acct">
+{% if user %}<a href="/history">History</a>{% if user.role == 'admin' %}<a href="/admin">Admin</a>{% endif %}
+<form method="post" action="/logout"><input type="hidden" name="csrf_token" value="{{ csrf }}"><button>Log out</button></form>
+{% else %}<a href="/login">Log in</a><a class="pill" href="/register">Sign up free</a>{% endif %}
+<button id="th" type="button" aria-label="Switch light or dark theme">Theme</button>
+</div>
+</div></header>
+<main>{% block main %}<div class="w pad">{% block body %}{% endblock %}</div>{% endblock %}</main>
+<footer class="foot"><div class="w">
+<div class="fcols">
+<div><a href="/" aria-label="Sentinel AI home"><img class="flogo" src="{{ url_for('static', filename='logo-full.png') }}" width="200" height="155" alt="Team Sentinel logo"></a><p>Free scam and phishing checks in English, Hindi, Gujarati and Hinglish. Built by Team Sentinel for Tech Innovexa Expo 2027.</p></div>
+<div><h4>Check a scam</h4><a href="/">Scam check</a><a href="/quiz">Spot-the-scam quiz</a><a href="/history">Your history</a></div>
+<div><h4>Resources</h4><a href="/trends">Scam trends</a><a href="/help">Help center</a><a href="/help#scammed">I got scammed</a><a href="/help#glossary">Glossary</a></div>
+<div><h4>Project</h4><a href="/about">About</a><a href="/register">Create account</a><a href="/login">Log in</a></div>
+</div>
+<p class="legal">© 2026 Team Sentinel. A low score is not a guarantee of safety. If you lost money, call 1930 or visit cybercrime.gov.in.</p>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% block js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Free scam checker{% endblock %}
+{% block main %}
+<section class="hero"><div class="w">
+<h1>Not sure if it’s a scam?<br><span>Check it for free.</span></h1>
+<p class="sub">Paste a suspicious message, link or email and get a quick answer. No sign up needed.</p>
+<div class="box">
+<label for="inp" class="vh">Message, email or link</label>
+<textarea id="inp" maxlength="5000" placeholder="Paste a message, link or email here (English, Hindi, Gujarati, Hinglish)…"></textarea>
+<div class="boxbar"><div class="samples"><button id="s1" type="button" class="ghost">Try a sample scam</button><button id="s2" type="button" class="ghost">Try a genuine message</button><button id="clr" type="button" class="ghost">Clear</button></div>
+<button class="p big-btn" id="go">Check now →</button></div>
+</div>
+<p class="note c">Samples are demo text written for this app. {% if user %}Your scans are saved to your history.{% else %}Guest checks are not stored. <a href="/register">Sign up</a> to keep a history.{% endif %}</p>
+<ul class="facts"><li>Free, no sign up</li><li>English · Hindi · Gujarati · Hinglish</li><li>Shows exactly why it was flagged</li></ul>
+<div id="res" aria-live="polite"></div>
+</div></section>
+
+<section class="dark"><div class="w split">
+<div><h2>A free scam check, whenever you need a second opinion</h2>
+<div class="step"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8 12h8M8 16h5"/></svg><div><h3>Submit a suspicious message</h3><p>Paste the text, email or link you received.</p></div></div>
+<div class="step"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4M8 11h2l1-2 2 4 1-2h1"/></svg><div><h3>Sentinel AI looks for scam signals</h3><p>Rules and a machine-learning model check pressure tactics, secret requests and link tricks.</p></div></div>
+<div class="step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.500 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><div><h3>Get a clear answer and next steps</h3><p>You see a risk score, the highlighted red flags and what to do next.</p></div></div></div>
+<div class="mock" role="img" aria-label="Example result card showing a high risk message"><p class="tag">Example result (demo)</p><div class="alert"><b>High risk · 92</b><span>Looks like a KYC phishing message</span></div>
+<h3>Why it’s flagged</h3><ul><li>Urgent pressure: “blocked today”</li><li>Asks you to share an OTP</li><li>Look-alike link on a .top domain</li></ul><h3>Next steps</h3><ol><li>Don’t click the link.</li><li>Call your bank on the number on your card.</li><li>Report at cybercrime.gov.in.</li></ol></div>
+</div></section>
+
+<section class="faq"><div class="w narrowish"><h2>Frequently asked questions</h2>
+<details><summary>What can I check?</summary><p>Text messages, emails, WhatsApp forwards and links. Screenshot and QR checks are on our roadmap.</p></details>
+<details><summary>How does Sentinel AI decide if something might be a scam?</summary><p>It looks for known scam patterns (urgency, OTP or PIN requests, KYC and prize bait, fee demands, look-alike or shortened links) and combines them with a machine-learning text model into a 0 to 100 score.</p></details>
+<details><summary>Is Sentinel AI free?</summary><p>Yes. Checking needs no account.</p></details>
+<details><summary>What happens to what I paste?</summary><p>Guest checks are analysed and not stored. If you are logged in, the first 500 characters and the score are saved to your private history, and you can delete them any time.</p></details>
+<details><summary>Can Sentinel AI guarantee something is or isn’t a scam?</summary><p>No. It gives a risk estimate, not a verdict. When in doubt, contact the organisation using its official app, website or the number on your card.</p></details>
+<details><summary>What should I do if I already shared an OTP or paid?</summary><p>Call your bank right away and the cyber fraud helpline 1930, then report at cybercrime.gov.in. More in the <a href="/help#scammed">Help center</a>.</p></details>
+</div></section>
+<section class="cta"><div class="w"><h2>Keep a record of what you check</h2><p>Create a free account to save your scan history and export it.</p><a class="pill" href="/register">Sign up free</a></div></section>
+{% endblock %}
+{% block js %}<script src="{{ url_for('static', filename='scan.js') }}"></script>{% endblock %}

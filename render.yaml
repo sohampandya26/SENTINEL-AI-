@@ -1,0 +1,18 @@
+# One-click deploy on Render: New + > Blueprint > pick your GitHub repo.
+services:
+  - type: web
+    name: sentinel-ai
+    runtime: python
+    plan: free              # free plan = data resets on redeploy; see DEPLOY.md for permanent storage
+    buildCommand: pip install -r requirements.txt && python train.py
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --threads 4
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: SECRET_KEY
+        generateValue: true
+      - key: SESSION_COOKIE_SECURE
+        value: "1"
+      - key: TRUST_PROXY
+        value: "1"

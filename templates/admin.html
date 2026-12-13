@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block body %}
+<h2>Admin dashboard</h2>
+<div class="g2"><div class="card"><h3>Users</h3><p class="big">{{ users }}</p></div><div class="card"><h3>Total scans</h3><p class="big">{{ scans }}</p></div></div>
+<div class="card gap"><h3>Scans by risk</h3>
+{% for k in ['High','Medium','Low'] %}<div class="sbar"><label for="b{{ k }}">{{ k }}</label><progress id="b{{ k }}" max="{{ [scans,1]|max }}" value="{{ lv.get(k,0) }}"></progress><span>{{ lv.get(k,0) }}</span></div>{% endfor %}
+<p class="note">ML model: {{ 'loaded' if ml else 'not loaded (run python train.py); rules only' }}</p></div>
+<div class="card gap"><h3>Latest scans</h3>
+{% if recent %}<div class="scroll"><table><thead><tr><th>Time</th><th>User</th><th>Score</th><th>Message</th></tr></thead><tbody>{% for r in recent %}<tr><td>{{ r.created|ts }}</td><td>{{ r.email }}</td><td>{{ r.score }} ({{ r.level }})</td><td>{{ r.text[:100] }}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<p class="note">No scans yet.</p>{% endif %}</div>
+{% endblock %}

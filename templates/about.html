@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block body %}
+<h1 class="pt">About Sentinel AI</h1>
+<p class="lead">Sentinel AI is a student project by Team Sentinel for Tech Innovexa Expo 2027 (Track 5: AI, Cybersecurity and Cloud Computing).</p>
+<div class="g2"><div class="card"><h3>What it does</h3><p>Scores suspicious messages and links from 0 to 100, highlights the exact red flags, and explains what to do next, in English, Hindi, Gujarati and Hinglish.</p></div>
+<div class="card"><h3>How it works</h3><p>Transparent rules plus a scikit-learn text model. The ML model alone can never mark a message Medium or High, which limits false alarms.</p></div>
+<div class="card"><h3>Honest limits</h3><p>The model is trained on a small demo dataset and the tool does not check domain age, SSL or images yet. Treat results as guidance, not proof.</p></div>
+<div class="card"><h3>Roadmap</h3><p>Screenshot OCR, QR scanning, a browser extension, a WhatsApp or Telegram bot and training on a larger real dataset.</p></div></div>
+{% endblock %}

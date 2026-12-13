@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Quiz{% endblock %}
+{% block body %}
+<h2>Spot the scam</h2>
+<div class="card"><p class="note" id="qp"></p><p class="qa" id="qt"></p>
+<div class="row" id="qb"><button class="p" id="bs" type="button">Scam</button><button id="bg" type="button">Genuine</button></div>
+<div id="qf" aria-live="polite"></div>
+<p class="note">Demo messages written for this quiz.</p></div>
+{% endblock %}
+{% block js %}<script src="{{ url_for('static', filename='quiz.js') }}"></script>{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Sign up' if reg else 'Log in' }}{% endblock %}
+{% block body %}
+<div class="card narrow"><h2>{{ 'Create your account' if reg else 'Log in' }}</h2>
+{% if error %}<p class="err" role="alert">{{ error }}</p>{% endif %}
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf }}">
+<label for="e">Email</label><input id="e" name="email" type="email" required maxlength="120" autocomplete="email">
+<label for="p">Password</label><input id="p" name="password" type="password" required minlength="8" autocomplete="{{ 'new-password' if reg else 'current-password' }}">
+<div class="row"><button class="p">{{ 'Create account' if reg else 'Log in' }}</button></div></form>
+<p class="note">{% if reg %}The first account created becomes the admin. {% endif %}{{ 'Already registered? ' if reg else 'New here? ' }}<a href="{{ '/login' if reg else '/register' }}">{{ 'Log in' if reg else 'Sign up' }}</a></p></div>
+{% endblock %}

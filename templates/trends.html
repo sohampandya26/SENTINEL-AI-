@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Scam trends{% endblock %}
+{% block body %}
+<h1 class="pt">Scam trends to watch for</h1>
+<p class="lead">These are the patterns Sentinel AI looks for. They are general descriptions, not statistics.</p>
+<div class="g3">
+<div class="card"><h3>KYC and account-block alerts</h3><p>A message says your bank, wallet or SIM will be blocked unless you “update KYC” through a link. Banks don’t ask for this by SMS link.</p></div>
+<div class="card"><h3>Prize and lucky-draw bait</h3><p>You “won” something you never entered, then must pay a small fee to claim it.</p></div>
+<div class="card"><h3>Fake courier and customs fees</h3><p>A parcel is “held” and a short link asks for a tiny payment and your card details.</p></div>
+<div class="card"><h3>Electricity and utility threats</h3><p>“Your connection will be cut tonight, call this number.” The number belongs to the scammer.</p></div>
+<div class="card"><h3>Work-from-home and task jobs</h3><p>Easy daily income for liking videos, usually moved to Telegram, then asking for deposits.</p></div>
+<div class="card"><h3>Fake authority and “digital arrest”</h3><p>Callers claim to be police, customs or CBI and demand money to avoid arrest. Real agencies don’t do this by video call.</p></div>
+</div>
+<div class="card gap"><h3>Checked on this site</h3>
+{% if total %}<p>{{ total }} saved scans so far (logged-in users only, counts only):</p>
+{% for k in ['High','Medium','Low'] %}<div class="sbar"><label for="t{{ k }}">{{ k }}</label><progress id="t{{ k }}" max="{{ total }}" value="{{ lv.get(k,0) }}"></progress><span>{{ lv.get(k,0) }}</span></div>{% endfor %}
+{% else %}<p class="note">No saved scans yet. This panel fills up as signed-in users run checks. It reflects this site only, not national scam data.</p>{% endif %}</div>
+{% endblock %}
